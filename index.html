@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Yashvi 🎀</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#ffe3ed,#fff8fa,#fbd9e8);
+  color: #92546d;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+main {
+  width: min(92%,650px);
+  margin: auto;
+  padding: 45px 15px;
+}
+
+h1 {
+  color: #d46d96;
+  font-size: clamp(30px,6vw,43px);
+}
+
+h2 {
+  color: #d46d96;
+}
+
+p {
+  line-height: 1.9;
+}
+
+.bow {
+  font-size: 65px;
+  animation: float 2s infinite ease-in-out;
+}
+
+button {
+  border: none;
+  background: #e88eaf;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 10px;
+  box-shadow: 0 5px 15px #e7a9c2;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #d96e99;
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  background: #fffafd;
+  border: 1px solid #f5cada;
+  padding: 25px;
+  border-radius: 22px;
+  margin-top: 22px;
+  box-shadow: 0 7px 20px #e8b9ca55;
+}
+
+.letter {
+  text-align: left;
+  line-height: 2;
+  padding: 25px;
+  background: #fffafd;
+  border: 2px dashed #e9a2bd;
+  border-radius: 20px;
+  margin-top: 25px;
+}
+
+.envelope {
+  font-size: 100px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.envelope:hover {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.reason {
+  background: #fffafd;
+  border: 1px solid #f1bfd1;
+  border-radius: 20px;
+  min-height: 105px;
+  padding: 15px 8px;
+  color: #bd6587;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.reason span {
+  font-size: 27px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.reason:hover {
+  background: #ffeaf2;
+}
+
+#message {
+  margin-top: 20px;
+  padding: 20px;
+  min-height: 70px;
+  background: #fffafd;
+  border-radius: 18px;
+  line-height: 1.8;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise 7s linear forwards;
+  z-index: -1;
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 13px;
+  color: #bd8299;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@media(max-width:420px) {
+  main { padding-top: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<!-- WELCOME PAGE -->
+<section id="welcome">
+  <div class="bow">🎀</div>
+
+  <h1>Heyyy, Yashvi!</h1>
+
+  <p>
+    Someone has prepared a tiny little surprise
+    especially for you. 🌷
+  </p>
+
+  <p>Because you deserve a little happiness today! 💗</p>
+
+  <div class="envelope">💌</div>
+
+  <button onclick="openLetter()">
+    Open your surprise ✨
+  </button>
+</section>
+
+<!-- LETTER PAGE -->
+<section id="letterSection" class="hidden">
+
+  <div class="bow">💌</div>
+
+  <h1>A Little Letter For You</h1>
+
+  <p>Written with a little friendship and lots of appreciation.</p>
+
+  <div class="letter">
+
+    Dear Yashvi,
+
+    <p>
+      First of all, I just want to remind you
+      how amazing you are!
+    </p>
+
+    <p>
+      It's funny how the internet can bring
+      two random people together, and somehow
+      turn them into friends.
+    </p>
+
+    <p>
+      Thank you for the random conversations,
+      silly moments, laughs and all the little
+      things that make our friendship special.
+    </p>
+
+    <p>
+      I hope life gives you countless reasons
+      to smile, beautiful memories to collect
+      and dreams that come true.
+    </p>
+
+    <p>
+      Never doubt your worth. You're a wonderful
+      person, and you deserve all the good things
+      coming your way.
+    </p>
+
+    <p>
+      Keep smiling, keep being yourself
+      and never stop shining! 🌸
+    </p>
+
+    With lots of friendship,
+
+    <br>
+    Your online bestie 💗
+
+  </div>
+
+  <button onclick="showReasons()">
+    Waittt! There's more 🌷
+  </button>
+
+</section>
+
+<!-- REASONS PAGE -->
+<section id="reasonsSection" class="hidden">
+
+  <div class="bow">🌷</div>
+
+  <h1>10 Reasons Why You're Special</h1>
+
+  <p>
+    Yashvi, tap each little heart
+    to unlock a compliment! 💗
+  </p>
+
+  <div class="reasons" id="reasons"></div>
+
+  <div id="message">
+    Choose a heart to discover something sweet! ✨
+  </div>
+
+  <button onclick="showFinal()">
+    One last surprise 🥹
+  </button>
+
+</section>
+
+<!-- FINAL PAGE -->
+<section id="finalSection" class="hidden">
+
+  <div class="bow">🧸</div>
+
+  <h1>One Last Thing, Yashvi!</h1>
+
+  <div class="card">
+
+    <h2>You're Appreciated! 🌸</h2>
+
+    <p>
+      Out of all the people we could have met
+      on the internet, I'm glad we crossed paths.
+    </p>
+
+    <p>
+      I hope you never run out of reasons
+      to laugh, smile and enjoy the little
+      things in life.
+    </p>
+
+    <p>
+      Remember that you're important,
+      you're appreciated and you're enough.
+    </p>
+
+    <h2>Stay happy, bestie! 🎀</h2>
+
+    <div style="font-size:40px">
+      🫂 🌷 💗
+    </div>
+
+  </div>
+
+  <p>Made especially for you, Yashvi!</p>
+
+  <button onclick="location.reload()">
+    Relive the surprise ↻
+  </button>
+
+</section>
+
+<footer>
+  Made with friendship, smiles & a little magic ✨
+</footer>
+
+</main>
+
+<!-- MUSIC -->
+<audio id="music" src="music.mp3" loop></audio>
+
+<button
+  id="musicButton"
+  style="position:fixed;right:12px;bottom:12px;font-size:13px;padding:10px 15px"
+  onclick="toggleMusic()">
+  🎵 Music OFF
+</button>
+
+<script>
+
+// TEN FRIENDSHIP COMPLIMENTS
+
+const reasons = [
+  "Your smile deserves its own sunshine ☀️",
+  "You make conversations fun 💬",
+  "You have a beautiful heart 🌷",
+  "You deserve endless happiness 🎀",
+  "You're wonderfully unique 🦋",
+  "You make ordinary days brighter ✨",
+  "You're stronger than you think 🌸",
+  "You have your own special magic 💗",
+  "You're someone worth appreciating 🧸",
+  "The world is better with you in it 🌎"
+];
+
+const reasonsBox = document.getElementById("reasons");
+
+reasons.forEach((reason,index) => {
+
+  const button = document.createElement("button");
+
+  button.className = "reason";
+
+  button.innerHTML =
+    `<span>💗</span>Reason ${index + 1}`;
+
+  button.onclick = () => {
+
+    document.getElementById("message").textContent = reason;
+
+    button.innerHTML = "<span>🌸</span>Opened!";
+
+  };
+
+  reasonsBox.appendChild(button);
+
+});
+
+// PAGE NAVIGATION
+
+function showSection(id) {
+
+  document.querySelectorAll("main section").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+function openLetter() {
+  showSection("letterSection");
+  startMusic();
+}
+
+function showReasons() {
+  showSection("reasonsSection");
+}
+
+function showFinal() {
+  showSection("finalSection");
+}
+
+// MUSIC CONTROL
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+function startMusic() {
+
+  music.play().then(() => {
+
+    musicButton.textContent = "🎵 Music ON";
+
+  }).catch(() => {
+
+    musicButton.textContent = "🎵 Tap for music";
+
+  });
+
+}
+
+function toggleMusic() {
+
+  if (music.paused) {
+
+    startMusic();
+
+  } else {
+
+    music.pause();
+
+    musicButton.textContent = "🎵 Music OFF";
+
+  }
+
+}
+
+// FLOATING HEARTS AND FLOWERS
+
+setInterval(() => {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.textContent = ["💗","🌸","✨","💕","🎀"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize =
+    (15 + Math.random() * 18) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  },7000);
+
+},800);
+
+</script>
+
+</body>
+</html>
